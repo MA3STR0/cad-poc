@@ -11,8 +11,7 @@ Given a STEP file of a stamped sheet metal part, auto-generate a 2D technical dr
 pip install -r requirements.txt
 
 # Generate annotated PDF from a STEP file
-python poc_annotated_export.py examples/example.stp
-# Output: examples/example_annotated.pdf
+python poc_annotated_export.py input/example.stp output/example_annotated.pdf
 ```
 
 ## PoC Results
@@ -41,22 +40,24 @@ python poc_annotated_export.py examples/example.stp
 ## File Structure
 
 ```
-/Users/ac/Work/cad/
-├── poc_annotated_export.py   # Main unified PoC: STEP → annotated PDF
+cad-poc/
+├── poc_annotated_export.py   # Main script: STEP → annotated PDF
 ├── poc_step_reader.py        # Geometry analysis module
 ├── poc_2d_projection.py      # SVG view generation module
-├── poc_parametric.py         # Parametric STEP generation (separate use case)
+├── poc_parametric.py         # Parametric STEP generation (standalone)
 ├── dimensions.py             # SVG dimension annotation library
 ├── requirements.txt          # Python dependencies
-├── PROJECT.md                # This file
-├── view_*.svg                # Generated view outputs
-├── view_*.png                # PNG exports of views
-├── parametric_output.stp     # Generated parametric STEP example
-└── examples/
-    ├── example.stp           # Input sample (CATIA V5 STEP)
+├── README.md                 # Quick start guide
+├── PROJECT.md                # This file (detailed documentation)
+├── input/
+│   └── example.stp           # Input sample (CATIA V5 STEP)
+└── output/
+    ├── example_annotated.pdf # Generated annotated PDF
     ├── example.pdf           # Reference technical drawing with GD&T
     ├── example.jt            # JT format sample (for future reference)
-    └── example_annotated.pdf # Generated annotated PDF output
+    ├── view_*.svg            # Generated SVG views
+    ├── view_*.png            # PNG exports of views
+    └── parametric_output.stp # Generated parametric STEP example
 ```
 
 ## Architecture

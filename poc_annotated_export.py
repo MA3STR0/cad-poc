@@ -7,8 +7,7 @@ Complete pipeline that:
 4. Exports to a multi-page PDF
 
 Usage:
-    python poc_annotated_export.py examples/example.stp
-    # Output: examples/example_annotated.pdf
+    python poc_annotated_export.py input/example.stp output/example_annotated.pdf
 """
 
 import os
@@ -131,7 +130,7 @@ def main(step_path: str, output_path: str = None) -> str:
     output_path = Path(output_path)
 
     # Output directory for intermediate SVGs
-    output_dir = str(step_path.parent)
+    output_dir = str(output_path.parent)
 
     print("=" * 60)
     print("STEP to Annotated PDF Export")

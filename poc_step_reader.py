@@ -118,7 +118,7 @@ def analyze_step(filepath):
 
 
 if __name__ == "__main__":
-    filepath = sys.argv[1] if len(sys.argv) > 1 else "example.stp"
+    filepath = sys.argv[1] if len(sys.argv) > 1 else "input/example.stp"
     report = analyze_step(filepath)
 
     print("\n" + "=" * 60)

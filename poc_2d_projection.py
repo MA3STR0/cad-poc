@@ -100,7 +100,7 @@ def export_multiview(part, output_dir="."):
 
 
 if __name__ == "__main__":
-    filepath = sys.argv[1] if len(sys.argv) > 1 else "example.stp"
+    filepath = sys.argv[1] if len(sys.argv) > 1 else "input/example.stp"
     print(f"Importing {filepath}...")
     part = import_step(filepath)
     print(f"Import complete. Generating views...")
